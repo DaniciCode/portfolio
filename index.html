@@ -53,10 +53,21 @@
     <!-- Projects -->
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
+
+      <!-- Project filter buttons -->
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-button" data-filter="html-css" aria-pressed="false">HTML &amp; CSS</button>
+        <button type="button" class="filter-button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+      </div>
+      <p id="filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
       <div class="projects-grid">
-        <article class="project">
+        <article class="project" data-category="html-css">
           <figure>
-            <img src="images/project-1.svg" alt="Screenshot of the recipe website showing a grid of dish cards" width="400" height="250" loading="lazy">
+            <button type="button" class="lightbox-trigger" aria-label="Enlarge image: Recipe Website">
+              <img src="images/project-1.svg" alt="Screenshot of the recipe website showing a grid of dish cards" width="400" height="250" loading="lazy">
+            </button>
             <figcaption>Recipe Website</figcaption>
           </figure>
           <h3>Recipe Website</h3>
@@ -64,9 +75,11 @@
           <a href="#" class="project-link" aria-label="View the Recipe Website project">View project</a>
         </article>
 
-        <article class="project">
+        <article class="project" data-category="javascript">
           <figure>
-            <img src="images/project-2.svg" alt="Screenshot of the to-do list app with some tasks marked as completed" width="400" height="250" loading="lazy">
+            <button type="button" class="lightbox-trigger" aria-label="Enlarge image: To-Do List App">
+              <img src="images/project-2.svg" alt="Screenshot of the to-do list app with some tasks marked as completed" width="400" height="250" loading="lazy">
+            </button>
             <figcaption>To-Do List App</figcaption>
           </figure>
           <h3>To-Do List App</h3>
@@ -74,9 +87,11 @@
           <a href="#" class="project-link" aria-label="View the To-Do List App project">View project</a>
         </article>
 
-        <article class="project">
+        <article class="project" data-category="javascript">
           <figure>
-            <img src="images/project-3.svg" alt="Screenshot of the weather app showing the temperature and a weather icon" width="400" height="250" loading="lazy">
+            <button type="button" class="lightbox-trigger" aria-label="Enlarge image: Weather App">
+              <img src="images/project-3.svg" alt="Screenshot of the weather app showing the temperature and a weather icon" width="400" height="250" loading="lazy">
+            </button>
             <figcaption>Weather App</figcaption>
           </figure>
           <h3>Weather App</h3>
@@ -109,15 +124,18 @@
       <form id="contact-form" class="contact-form" novalidate>
         <div class="form-field">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
+          <input type="text" id="name" name="name" autocomplete="name" required minlength="2" aria-describedby="name-error">
+          <p id="name-error" class="field-error" aria-live="polite"></p>
         </div>
         <div class="form-field">
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+          <p id="email-error" class="field-error" aria-live="polite"></p>
         </div>
         <div class="form-field">
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
+          <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="message-error"></textarea>
+          <p id="message-error" class="field-error" aria-live="polite"></p>
         </div>
         <button type="submit" class="button">Send message</button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
@@ -128,6 +146,15 @@
   <footer class="site-footer" role="contentinfo">
     <p>&copy; <span id="year"></span> Ana Baptista. All rights reserved.</p>
   </footer>
+
+  <!-- Lightbox modal for project images -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" aria-label="Close enlarged image">&times;</button>
+      <img id="lightbox-image" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
