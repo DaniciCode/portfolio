@@ -1,41 +1,71 @@
+/* =========================================================
+   Ana Baptista – Portfolio styles
+   ========================================================= */
+
+/* ---------- Reset & variables ---------- */
 *,
 *::before,
 *::after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 
 /* High-contrast colours (WCAG AA): text #1f2328 and accent #5b3cc4 on white */
 :root {
-  --color-bg: #ffffff;
-  --color-bg-alt: #f5f3fc;
+  --color-bg: #f7f6fb;
+  --color-surface: #ffffff;
   --color-text: #1f2328;
   --color-text-muted: #4a4f57;
   --color-accent: #5b3cc4;
   --color-accent-dark: #45299e;
+  --color-accent-light: #ece7fb;
   --color-border: #d9d6e6;
   --color-error: #b3261e;
   --color-success: #0f6e56;
-  --max-width: 1000px;
-  --radius: 10px;
+  --max-width: 1100px;
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(31, 35, 40, 0.08);
+  --transition: 0.25s ease;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
+/* ---------- Step 3: Basic body styles ---------- */
 body {
   margin: 0;
+  padding: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--color-text);
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-img {
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* Step 5: Responsive images and videos */
+img,
+video {
+  display: block;
   max-width: 100%;
   height: auto;
-  display: block;
 }
 
 /* Visible focus for keyboard navigation */
@@ -56,43 +86,80 @@ textarea:focus-visible {
   left: 1rem;
   top: 1rem;
   z-index: 100;
+  padding: 0.5rem 1rem;
   background: var(--color-accent);
   color: #fff;
-  padding: 0.5rem 1rem;
 }
 
-/* Header */
+/* ---------- Step 3: Header & navigation ---------- */
 .site-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 10;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
   justify-content: space-between;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
   align-items: center;
-  padding: 1rem 1.5rem;
-  background: var(--color-bg);
+  padding: 1rem 2rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
+  -webkit-box-shadow: 0 2px 8px rgba(31, 35, 40, 0.05);
+  box-shadow: 0 2px 8px rgba(31, 35, 40, 0.05);
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--color-accent);
   text-decoration: none;
 }
 
 .nav-menu {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  gap: 1.5rem;
-  list-style: none;
+  gap: 2rem;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .nav-menu a {
+  position: relative;
+  padding: 0.25rem 0;
+  font-weight: 600;
   color: var(--color-text);
   text-decoration: none;
-  font-weight: 500;
+  -webkit-transition: color var(--transition);
+  transition: color var(--transition);
+}
+
+/* Animated underline on hover */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  -webkit-transform: scaleX(0);
+  -ms-transform: scaleX(0);
+  transform: scaleX(0);
+  -webkit-transform-origin: left;
+  -ms-transform-origin: left;
+  transform-origin: left;
+  -webkit-transition: -webkit-transform var(--transition);
+  transition: transform var(--transition);
 }
 
 .nav-menu a:hover,
@@ -100,79 +167,215 @@ textarea:focus-visible {
   color: var(--color-accent);
 }
 
-.menu-toggle {
-  display: none;
-  font-size: 1.5rem;
-  background: none;
-  border: none;
-  color: var(--color-text);
-  cursor: pointer;
+.nav-menu a:hover::after,
+.nav-menu a:focus-visible::after {
+  -webkit-transform: scaleX(1);
+  -ms-transform: scaleX(1);
+  transform: scaleX(1);
 }
 
-/* Sections */
+/* Hamburger button (only shown on small screens) */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin: 0 auto;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  -webkit-transition: -webkit-transform var(--transition), opacity var(--transition);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.hamburger {
+  position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.hamburger::before {
+  top: -8px;
+}
+
+.hamburger::after {
+  top: 8px;
+}
+
+/* Turn the hamburger into an "X" when the menu is open */
+.menu-toggle[aria-expanded="true"] .hamburger {
+  background-color: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .hamburger::before {
+  -webkit-transform: translateY(8px) rotate(45deg);
+  -ms-transform: translateY(8px) rotate(45deg);
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .hamburger::after {
+  -webkit-transform: translateY(-8px) rotate(-45deg);
+  -ms-transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- Sections (shared) ---------- */
 main section {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  padding: 5rem 2rem;
 }
 
-h2 {
-  font-size: 1.8rem;
-  margin-top: 0;
-  color: var(--color-text);
+section h2 {
+  position: relative;
+  margin: 0 0 2rem;
+  font-size: 2rem;
+  text-align: center;
 }
 
+/* Small accent line under each section title */
+section h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* ---------- Hero ---------- */
 .hero {
-  min-height: 60vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
   flex-direction: column;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
   justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  min-height: 75vh;
+  text-align: center;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  margin: 0 0 0.5rem;
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 3.75rem);
+  letter-spacing: -0.03em;
 }
 
 .tagline {
-  font-size: 1.2rem;
-  color: var(--color-text-muted);
   max-width: 40rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
 }
 
 .button {
   display: inline-block;
-  align-self: flex-start;
-  margin-top: 1rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--color-accent);
+  padding: 0.85rem 1.75rem;
+  font: inherit;
+  font-weight: 700;
   color: #fff;
+  text-decoration: none;
+  background-color: var(--color-accent);
   border: none;
   border-radius: var(--radius);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
   cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  -webkit-transition: background-color var(--transition), -webkit-transform var(--transition);
+  transition: background-color var(--transition), transform var(--transition);
 }
 
 .button:hover {
-  background: var(--color-accent-dark);
+  background-color: var(--color-accent-dark);
+  -webkit-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
 }
 
-/* Projects */
+/* ---------- Step 4: About Me ---------- */
+#about-me {
+  text-align: center;
+}
+
+#about-me p {
+  max-width: 45rem;
+  margin: 0 auto;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Step 4: Projects (card layout with flexbox) ---------- */
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 2rem;
 }
 
 .project {
-  background: var(--color-bg-alt);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 300px;
+  flex: 1 1 300px;
+  max-width: 340px;
+  margin: 0;
+  padding: 1.25rem;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
+  -webkit-box-shadow: var(--shadow);
+  box-shadow: var(--shadow);
+  -webkit-transition: -webkit-transform var(--transition), -webkit-box-shadow var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project:hover,
+.project:focus-within {
+  -webkit-transform: translateY(-6px);
+  -ms-transform: translateY(-6px);
+  transform: translateY(-6px);
+  -webkit-box-shadow: 0 10px 24px rgba(31, 35, 40, 0.14);
+  box-shadow: 0 10px 24px rgba(31, 35, 40, 0.14);
 }
 
 .project figure {
@@ -180,67 +383,171 @@ h2 {
 }
 
 .project img {
+  width: 100%;
   border-radius: calc(var(--radius) - 4px);
 }
 
 .project figcaption {
+  margin-top: 0.5rem;
   font-size: 0.9rem;
   color: var(--color-text-muted);
-  margin-top: 0.4rem;
 }
 
 .project h3 {
-  margin: 0.75rem 0 0.25rem;
+  margin: 1rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.project p {
+  margin: 0 0 1rem;
 }
 
 .project-link {
   margin-top: auto;
+  font-weight: 700;
   color: var(--color-accent);
-  font-weight: 600;
 }
 
-/* Skills */
+.project-link:hover {
+  color: var(--color-accent-dark);
+}
+
+/* ---------- Step 4: Skills (icons with ::before) ---------- */
 .skills-list {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
+  -ms-flex-wrap: wrap;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  list-style: none;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 50rem;
+  margin: 0 auto;
   padding: 0;
+  list-style: none;
 }
 
 .skills-list li {
-  background: var(--color-bg-alt);
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  padding: 0.4rem 1rem;
+  -webkit-box-shadow: var(--shadow);
+  box-shadow: var(--shadow);
 }
 
-/* Contact form */
+/* Check-mark icon added with the ::before pseudo-element */
+.skills-list li::before {
+  content: "\2713";
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #fff;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* ---------- Step 4: Contact form ---------- */
+#contact > p {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
 .contact-form {
-  max-width: 600px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
+  max-width: 600px;
+  margin: 2rem auto 0;
+  padding: 2rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  -webkit-box-shadow: var(--shadow);
+  box-shadow: var(--shadow);
 }
 
 .form-field {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.4rem;
 }
 
 .form-field label {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .form-field input,
 .form-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
   font: inherit;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid #8a8f98;
-  border-radius: 6px;
   color: var(--color-text);
-  background: var(--color-bg);
+  background-color: var(--color-surface);
+  border: 1px solid #8a8f98;
+  border-radius: 8px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  -webkit-transition: border-color var(--transition), -webkit-box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--color-accent);
+  -webkit-box-shadow: 0 0 0 3px var(--color-accent-light);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
+}
+
+.form-field input::-webkit-input-placeholder,
+.form-field textarea::-webkit-input-placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-field input::-moz-placeholder,
+.form-field textarea::-moz-placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--color-text-muted);
 }
 
 .form-field input[aria-invalid="true"],
@@ -248,9 +555,14 @@ h2 {
   border-color: var(--color-error);
 }
 
+.contact-form .button {
+  -ms-flex-item-align: start;
+  align-self: flex-start;
+}
+
 .form-status {
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .form-status.error {
@@ -261,37 +573,129 @@ h2 {
   color: var(--color-success);
 }
 
-/* Footer */
+/* ---------- Footer ---------- */
 .site-footer {
-  text-align: center;
   padding: 2rem;
-  border-top: 1px solid var(--color-border);
+  text-align: center;
   color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
 }
 
-/* Responsive: mobile phones */
-@media (max-width: 640px) {
-  .menu-toggle {
-    display: block;
+/* =========================================================
+   Step 5: Responsive design – media queries
+   ========================================================= */
+
+/* Tablets and mobile phones (768px and below) */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0.75rem 1.25rem;
   }
 
+  /* Show the hamburger icon */
+  .menu-toggle {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+  }
+
+  /* Mobile dropdown menu, hidden until the hamburger is clicked */
   .nav-menu {
     display: none;
-    flex-direction: column;
     position: absolute;
     top: 100%;
-    right: 1rem;
-    background: var(--color-bg);
-    padding: 1rem 1.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    left: 0;
+    right: 0;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    gap: 0;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    -webkit-box-shadow: 0 8px 16px rgba(31, 35, 40, 0.1);
+    box-shadow: 0 8px 16px rgba(31, 35, 40, 0.1);
   }
 
   .nav-menu.open {
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
   }
 
+  .nav-menu a {
+    display: block;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nav-menu a::after {
+    display: none;
+  }
+
   main section {
-    padding: 3rem 1.25rem;
+    padding: 3.5rem 1.25rem;
+  }
+
+  section h2 {
+    font-size: 1.7rem;
+  }
+
+  .hero {
+    min-height: 65vh;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+  }
+
+  #about-me p {
+    font-size: 1.05rem;
+    text-align: left;
+  }
+
+  .project {
+    max-width: 100%;
+  }
+
+  .contact-form {
+    padding: 1.25rem;
+  }
+
+  .contact-form .button {
+    -ms-flex-item-align: stretch;
+    align-self: stretch;
+  }
+}
+
+/* Small phones (480px and below) */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.15rem;
+  }
+
+  .skills-list li {
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-transition: none !important;
+    transition: none !important;
   }
 }
