@@ -1,20 +1,47 @@
-// Menu para telemóvel
-const botaoMenu = document.querySelector(".menu-toggle");
-const menu = document.getElementById("menu");
+// Mobile navigation menu
+const menuToggle = document.querySelector(".menu-toggle");
+const navMenu = document.getElementById("nav-menu");
 
-botaoMenu.addEventListener("click", () => {
-  const aberto = menu.classList.toggle("aberto");
-  botaoMenu.setAttribute("aria-expanded", aberto);
-  botaoMenu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+menuToggle.addEventListener("click", () => {
+  const isOpen = navMenu.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
-// Fecha o menu ao escolher uma secção
-menu.querySelectorAll("a").forEach((link) => {
+// Close the menu after choosing a section
+navMenu.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    menu.classList.remove("aberto");
-    botaoMenu.setAttribute("aria-expanded", false);
+    navMenu.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", false);
+    menuToggle.setAttribute("aria-label", "Open menu");
   });
 });
 
-// Ano atual no rodapé
-document.getElementById("ano").textContent = new Date().getFullYear();
+// Contact form validation
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  let firstInvalidField = null;
+
+  contactForm.querySelectorAll("input, textarea").forEach((field) => {
+    const isValid = field.checkValidity() && field.value.trim() !== "";
+    field.setAttribute("aria-invalid", !isValid);
+    if (!isValid && !firstInvalidField) firstInvalidField = field;
+  });
+
+  if (firstInvalidField) {
+    formStatus.textContent = "Please fill in all fields and enter a valid email address.";
+    formStatus.className = "form-status error";
+    firstInvalidField.focus();
+    return;
+  }
+
+  formStatus.textContent = "Thank you! Your message has been sent.";
+  formStatus.className = "form-status success";
+  contactForm.reset();
+});
+
+// Current year in the footer
+document.getElementById("year").textContent = new Date().getFullYear();

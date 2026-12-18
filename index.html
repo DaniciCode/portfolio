@@ -1,51 +1,130 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Ana Baptista">
-  <title>Ana Baptista | Portfólio</title>
+  <title>Ana Baptista | Web Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Ana Baptista, a web developer building accessible and responsive websites with HTML, CSS and JavaScript. See projects, skills and contact details.">
+  <meta name="author" content="Ana Baptista">
+  <meta name="keywords" content="portfolio, web developer, HTML, CSS, JavaScript, accessibility, Ana Baptista">
+  <meta property="og:title" content="Ana Baptista | Web Developer Portfolio">
+  <meta property="og:description" content="Accessible and responsive web projects built with HTML, CSS and JavaScript.">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a href="#conteudo" class="skip-link">Saltar para o conteúdo</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- Header with navigation menu -->
   <header class="site-header">
-    <a href="#inicio" class="logo">Ana Baptista</a>
-    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
-    <nav aria-label="Navegação principal">
-      <ul id="menu" class="menu">
-        <li><a href="#sobre">Sobre mim</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+    <a href="#home" class="logo" aria-label="Ana Baptista, back to top">Ana Baptista</a>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <nav role="navigation" aria-label="Main navigation">
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#about-me">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="conteudo">
-    <section id="inicio" class="hero">
-      <h1>Olá, eu sou a Ana</h1>
-      <p>Bem-vindo ao meu portfólio.</p>
+  <main id="main-content" role="main">
+    <!-- Hero -->
+    <section id="home" class="hero" aria-labelledby="main-title">
+      <h1 id="main-title">Hi, I'm Ana Baptista</h1>
+      <p class="tagline">Web developer creating accessible and responsive websites with HTML, CSS and JavaScript.</p>
+      <a href="#projects" class="button">View my projects</a>
     </section>
 
-    <section id="sobre">
-      <h2>Sobre mim</h2>
-      <p>Em breve…</p>
+    <!-- About Me -->
+    <section id="about-me" aria-labelledby="about-me-title">
+      <h2 id="about-me-title">About Me</h2>
+      <p>
+        I'm Ana Baptista, an aspiring web developer passionate about turning ideas into simple,
+        clean and user-friendly websites. I care about accessibility and good design, so that
+        everyone can enjoy what I build. This portfolio brings together the projects I have
+        created while learning front-end development.
+      </p>
     </section>
 
-    <section id="projetos">
-      <h2>Projetos</h2>
-      <p>Em breve…</p>
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="projects-grid">
+        <article class="project">
+          <figure>
+            <img src="images/project-1.svg" alt="Screenshot of the recipe website showing a grid of dish cards" width="400" height="250" loading="lazy">
+            <figcaption>Recipe Website</figcaption>
+          </figure>
+          <h3>Recipe Website</h3>
+          <p>A responsive website with recipes organised by category, built with HTML and CSS.</p>
+          <a href="#" class="project-link" aria-label="View the Recipe Website project">View project</a>
+        </article>
+
+        <article class="project">
+          <figure>
+            <img src="images/project-2.svg" alt="Screenshot of the to-do list app with some tasks marked as completed" width="400" height="250" loading="lazy">
+            <figcaption>To-Do List App</figcaption>
+          </figure>
+          <h3>To-Do List App</h3>
+          <p>A JavaScript app to add, complete and delete daily tasks.</p>
+          <a href="#" class="project-link" aria-label="View the To-Do List App project">View project</a>
+        </article>
+
+        <article class="project">
+          <figure>
+            <img src="images/project-3.svg" alt="Screenshot of the weather app showing the temperature and a weather icon" width="400" height="250" loading="lazy">
+            <figcaption>Weather App</figcaption>
+          </figure>
+          <h3>Weather App</h3>
+          <p>A mobile-friendly page that shows the current weather for any city.</p>
+          <a href="#" class="project-link" aria-label="View the Weather App project">View project</a>
+        </article>
+      </div>
     </section>
 
-    <section id="contacto">
-      <h2>Contacto</h2>
-      <p>Em breve…</p>
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <ul class="skills-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript (ES6+)</li>
+        <li>Responsive Web Design</li>
+        <li>Flexbox &amp; CSS Grid</li>
+        <li>Web Accessibility (WCAG)</li>
+        <li>Git &amp; GitHub</li>
+        <li>Visual Studio Code</li>
+        <li>GitHub Copilot</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Have a question or want to work together? Send me a message.</p>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="button">Send message</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; <span id="ano"></span> Ana Baptista</p>
+  <footer class="site-footer" role="contentinfo">
+    <p>&copy; <span id="year"></span> Ana Baptista. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

@@ -1,3 +1,5 @@
-# Portfólio – Ana Baptista
+# Ana Baptista – Portfolio
 
-O meu portfólio pessoal, feito com HTML, CSS e JavaScript.
+My personal web developer portfolio, built with HTML, CSS and JavaScript.
+
+Live site: https://danicicode.github.io/portfolio/
